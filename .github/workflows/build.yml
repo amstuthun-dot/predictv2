@@ -42,12 +42,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-        background:
-      
+
       - name: Build debug APK
         working-directory: ${{ steps.p.outputs.dir }}
         run: |
-          if [ -f gradlew ]; then chmod +x gradlew; CMD=./gradlew; else CMD=gradle; fi
+          if [ -f gradlew ]; then CMD=./gradlew; chmod +x gradlew; else CMD=gradle; fi
           $CMD assembleDebug --console=plain --stacktrace > build.log 2>&1 || {
             echo "::error::WENT WRONG: $(grep -m1 -A8 'What went wrong' build.log | tr '\n' ' ')"
             echo "::error::KOTLIN: $(grep -m5 '^e: ' build.log | tr '\n' ' ')"
